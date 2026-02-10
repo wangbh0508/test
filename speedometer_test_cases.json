@@ -1,0 +1,1764 @@
+{
+    "test_cases": [
+        {
+            "name": "TC-F001_指针零位显示验证",
+            "description": "验证当SP1信号为0时，速度指针正确指向0km/h位置",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=0km/h",
+                "观察速度指针位置"
+            ],
+            "expected_result": "速度指针指向0km/h位置，偏差≤0.3°",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-001",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F002_指针中速显示验证",
+            "description": "验证当SP1信号为100km/h时，速度指针正确显示且符合ECE39公差",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=100km/h",
+                "测量速度指针指示角度",
+                "对比ECE39公差范围"
+            ],
+            "expected_result": "速度指针指向100km/h位置，指示值在ECE39公差范围内(TOLER_A=1.048, TOLER_B=2.0)",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-002, 6.指示公差",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F003_指针满量程显示验证",
+            "description": "验证当SP1信号为240km/h时，速度指针正确显示最大量程",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=240km/h",
+                "测量速度指针指示角度",
+                "对比ECE39公差范围"
+            ],
+            "expected_result": "速度指针指向240km/h位置，指示值在ECE39公差范围内",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-003",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F004_数字速度零位显示验证",
+            "description": "验证当SP1信号为0时，数字速度正确显示'0'",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=0km/h",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度显示'0'(非'000'或'00')",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-009",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F005_数字速度中速显示验证",
+            "description": "验证当SP1信号为100km/h时，数字速度正确显示'100'",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=100km/h",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度显示'100'，在公差范围内",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-010",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F006_数字速度满量程显示验证",
+            "description": "验证当SP1信号为240km/h时，数字速度正确显示'240'",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=240km/h",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度精确显示'240'",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-011",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F007_数字速度零抑制功能验证",
+            "description": "验证数字速度显示正确执行零抑制，不显示前导零",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=60km/h",
+                "观察数字速度显示格式"
+            ],
+            "expected_result": "数字速度显示'60'，而非'060'",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收 T-013, 3.信号处理-数字显示⑦",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F008_MA32滑动平均功能验证",
+            "description": "验证指针显示正确执行32次移动平均平滑化处理",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号从50km/h突变到100km/h",
+                "记录指针过渡过程",
+                "分析指针动作平滑度"
+            ],
+            "expected_result": "指针动作平滑，无明显抖动，振幅≤0.3°",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-指针显示④, 1.显示元素清单E-001",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F009_数字速度端数处理验证_向下取整",
+            "description": "验证数字速度端数处理(LSB=0.5)正确执行向下取整",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值对应目标60.49km/h",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度显示'60'(60.49→60.0→60)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-数字显示④⑥",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F010_数字速度端数处理验证_向上取整",
+            "description": "验证数字速度端数处理(LSB=0.5)正确执行四舍五入",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值对应目标60.65km/h",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度显示'61'(60.65→60.5→61)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-数字显示④⑥",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F011_数字速度书换判定验证_更新",
+            "description": "验证当数字速度差值≥1时正确执行更新",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态，当前显示60km/h",
+                "发送SP1信号使目标值变为61km/h(差值=1)",
+                "等待0.28s保持时间",
+                "观察数字速度显示变化"
+            ],
+            "expected_result": "数字速度从'60'更新为'61'",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-数字显示⑤",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F012_数字速度书换判定验证_保持",
+            "description": "验证当数字速度差值<1时保持当前显示",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态，当前显示60km/h",
+                "发送SP1信号使目标值变为60.4km/h(差值<1)",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度保持显示'60'，不更新",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-数字显示⑤",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F013_MET_SPD输出信号验证",
+            "description": "验证MET_SPD输出信号正确发送且格式符合规格",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=100km/h",
+                "监控CAN总线上的MET_SPD输出",
+                "验证信号周期和数值"
+            ],
+            "expected_result": "MET_SPD=100(8bit)，周期为250ms事件+500ms定期",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F014_速度单位显示验证_中国仕向",
+            "description": "验证中国仕向默认显示km/h单位",
+            "type": "functional",
+            "steps": [
+                "设置仪表为中国仕向",
+                "设置IG-ON状态",
+                "发送SP1信号值=100km/h",
+                "观察速度单位显示"
+            ],
+            "expected_result": "速度单位显示'km/h'",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.显示元素清单E-004",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "仪表设置为中国仕向",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-F015_线性补间功能验证",
+            "description": "验证速度在1.75~20km/h范围内正确执行线性过渡",
+            "type": "functional",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=10km/h(在1.75~20km/h范围内)",
+                "测量指针指示位置",
+                "验证线性补间值"
+            ],
+            "expected_result": "指针显示线性补间值，介于0和20km/h指示位置之间",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-指针显示③, 8.测试验收T-023",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B001_指针超限保护_上限验证",
+            "description": "验证当SP1信号超过240km/h时，指针锁定在240km/h位置",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=260km/h(超过最大量程)",
+                "观察速度指针位置"
+            ],
+            "expected_result": "速度指针锁定在240km/h位置，不超出刻度盘范围",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-004, 7.安全约束SAF-002, 3.信号处理⑥",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B002_数字超限保护_上限验证",
+            "description": "验证当SP1信号超过240km/h时，数字速度保持显示240",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=260km/h(超过最大量程)",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度保持显示'240'，不超过最大值",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-012, 7.安全约束SAF-003, 3.信号处理⑦",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B003_低速截止阈值验证_指针_等于阈值",
+            "description": "验证当SP1信号≤1.75km/h时，指针输出为0",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=1.75km/h(等于低速阈值)",
+                "观察速度指针位置"
+            ],
+            "expected_result": "速度指针指向0km/h位置(零位)",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-020, 7.安全约束SAF-005, 3.信号处理②",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B004_低速截止阈值验证_数字_等于阈值",
+            "description": "验证当SP1信号≤1.75km/h时，数字速度显示0",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=1.75km/h(等于低速阈值)",
+                "等待0.28s保持时间",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度显示'0'",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-021, 7.安全约束SAF-005, 3.信号处理②",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B005_低速阈值以上验证",
+            "description": "验证当SP1信号>1.75km/h时，显示非零值",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=1.76km/h(略高于低速阈值)",
+                "观察速度指针和数字速度显示"
+            ],
+            "expected_result": "指针和数字速度显示非零值(>0)",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-022",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B006_SP1信号最大值验证",
+            "description": "验证SP1信号在最大有效范围(327.67km/h)的处理",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=327.67km/h(16bit最大值)",
+                "观察速度指针和数字速度显示"
+            ],
+            "expected_result": "指针锁定240km/h，数字速度显示'240'",
+            "priority": "medium",
+            "source_type": "I",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-SP1信号范围0~327.67",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B007_MET_SPD上限保护验证",
+            "description": "验证MET_SPD输出信号超过255时固定输出255",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=260km/h(>255)",
+                "监控CAN总线上的MET_SPD输出"
+            ],
+            "expected_result": "MET_SPD输出固定为255(8bit上限)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号, 7.安全约束SAF-008",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B008_线性补间边界验证_下限",
+            "description": "验证线性补间下限边界(1.75km/h)的处理",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值从1.74km/h逐步增加到1.76km/h",
+                "观察指针位置变化"
+            ],
+            "expected_result": "1.75km/h及以下时指针为0，1.76km/h开始有线性补间输出",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理③-线性补间范围1.75~20km/h",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B009_线性补间边界验证_上限",
+            "description": "验证线性补间上限边界(20km/h)的处理",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值从19km/h逐步增加到21km/h",
+                "观察指针位置变化"
+            ],
+            "expected_result": "20km/h以上时进入公差控制模式，指针跟踪SP1",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理③-线性补间范围1.75~20km/h, ≥20公差控制",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B010_公差检查范围边界验证_下限20km/h",
+            "description": "验证公差检查范围下限(20km/h)的指针指示精度",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=20km/h",
+                "测量指针指示角度",
+                "对比ECE39公差范围"
+            ],
+            "expected_result": "指针指示值在ECE39公差范围内(检查范围20~220km/h)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "6.指示公差-检查范围20~220km/h",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B011_公差检查范围边界验证_上限220km/h",
+            "description": "验证公差检查范围上限(220km/h)的指针指示精度",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号值=220km/h",
+                "测量指针指示角度",
+                "对比ECE39公差范围"
+            ],
+            "expected_result": "指针指示值在ECE39公差范围内(检查范围20~220km/h)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "6.指示公差-检查范围20~220km/h",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B012_零速阶梯_目标值等于2",
+            "description": "验证目标值等于2时零速阶梯控制行为",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态，数字速度处于通常处理状态",
+                "发送SP1信号使目标值=2km/h",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度显示'2'，进入减速阶梯",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "4.零速停止控制-迁移详表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度处于通常处理状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B013_零速阶梯_目标值等于1",
+            "description": "验证目标值等于1时零速阶梯控制行为",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示2",
+                "发送SP1信号使目标值=1km/h",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度从'2'变为'1'",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "4.零速停止控制-迁移详表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度当前显示2",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-B014_零速阶梯_目标值等于0",
+            "description": "验证目标值等于0时零速阶梯控制行为",
+            "type": "boundary",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示1",
+                "发送SP1信号使目标值=0km/h",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度从'1'变为'0'(完全停止)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "4.零速停止控制-迁移详表, 8.测试验收T-025",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度当前显示1",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E001_SP1通信途绝判定验证",
+            "description": "验证SP1信号中断连续3.6s后系统正确判定为途绝",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，SP1信号正常(如100km/h)",
+                "停止发送SP1信号",
+                "等待3.6s",
+                "观察指针和数字速度显示"
+            ],
+            "expected_result": "途绝判定后，指针归零，数字速度显示'0'，系统进入S-20状态",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-SP1通信途绝时间线, 8.测试验收T-030, 2.状态迁移条件表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E002_SP1途绝前保持最后正常值验证",
+            "description": "验证SP1中断后0~3.6s期间保持最后正常值",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，SP1信号为80km/h",
+                "停止发送SP1信号",
+                "在0~3.6s期间观察显示",
+                "记录保持期间的显示值"
+            ],
+            "expected_result": "0~3.6s期间，指针和数字速度保持显示最后正常值80km/h",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-SP1通信途绝时间线",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，SP1信号正常",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E003_SP1途绝恢复验证",
+            "description": "验证SP1信号恢复后系统正确恢复正常显示",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，已进入S-20通信异常状态",
+                "恢复发送SP1信号=80km/h",
+                "观察指针和数字速度显示"
+            ],
+            "expected_result": "指针和数字速度恢复正常跟踪显示80km/h，系统恢复S-10状态",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-SP1通信途绝时间线, 8.测试验收T-031, 2.状态迁移条件表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-20通信异常状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E004_偶发丢帧不触发途绝验证",
+            "description": "验证偶发1~2帧丢失不会触发途绝判定",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，SP1信号正常",
+                "模拟丢失1~2帧SP1信号(24ms×2=48ms)",
+                "恢复正常发送",
+                "观察系统行为"
+            ],
+            "expected_result": "系统不触发途绝判定，保持正常显示",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-032, 7.安全约束SAF-004",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E005_EEPROM异常_指针冻结验证",
+            "description": "验证EEPROM异常时指针冻结在当前位置",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，当前速度60km/h",
+                "模拟EEPROM/CAN精度异常(精度信息不可读)",
+                "观察指针位置",
+                "尝试改变SP1信号值"
+            ],
+            "expected_result": "指针冻结在60km/h位置，不响应SP1信号变化",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-EEPROM异常, 8.测试验收T-033",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E006_EEPROM异常_数字显示0验证",
+            "description": "验证EEPROM异常时数字速度固定显示0",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，当前速度60km/h",
+                "模拟EEPROM/CAN精度异常(精度信息不可读)",
+                "观察数字速度显示"
+            ],
+            "expected_result": "数字速度固定显示'0'km/h",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-EEPROM异常, 8.测试验收T-034",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E007_EEPROM异常不可恢复验证",
+            "description": "验证EEPROM异常为不可恢复异常",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态",
+                "触发EEPROM异常，系统进入S-30状态",
+                "等待一段时间",
+                "尝试恢复正常操作",
+                "观察系统状态"
+            ],
+            "expected_result": "EEPROM异常不可自动恢复，需重启或修复",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-异常优先级P1, 2.状态迁移",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-30 EEPROM异常状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E008_多重异常优先级验证",
+            "description": "验证EEPROM异常优先于SP1途绝异常",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，当前速度80km/h",
+                "同时触发EEPROM异常和SP1途绝",
+                "观察指针和数字速度显示"
+            ],
+            "expected_result": "指针冻结(EEPROM处理)，数字显示'0'(EEPROM处理)，而非途绝的归零处理",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-异常优先级, 8.测试验收T-035",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-E009_途绝延迟3.6s精确验证",
+            "description": "验证途绝判定延迟精确为3.6s",
+            "type": "exception",
+            "steps": [
+                "设置IG-ON状态，SP1信号正常",
+                "停止发送SP1信号，启动计时器",
+                "在3.5s时观察显示(应保持)",
+                "在3.6s时观察显示(应归零)",
+                "记录实际切换时间"
+            ],
+            "expected_result": "途绝判定在连续3.6s无接收后触发，允许一定公差",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "7.安全约束SAF-004",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": ["途绝判定时间3.6s的允许公差未明确"]
+        },
+        {
+            "name": "TC-SIG001_SP1信号基本特性验证",
+            "description": "验证SP1信号接收的基本参数符合规格",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态",
+                "发送符合规格的SP1信号(16bit, 24ms周期, LSB=0.01km/h)",
+                "监控系统接收状态",
+                "验证信号解析正确性"
+            ],
+            "expected_result": "系统正确接收并解析SP1信号",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-SP1接收",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SIG002_SP1信号周期验证",
+            "description": "验证SP1信号24ms周期的接收",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态",
+                "以24ms周期发送SP1信号",
+                "监控系统接收状态",
+                "验证周期接收的稳定性"
+            ],
+            "expected_result": "系统正确接收24ms周期的SP1信号",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-SP1接收 24ms周期",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SIG003_SP1信号LSB精度验证",
+            "description": "验证SP1信号LSB=0.01km/h的精度解析",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号原始值10000(对应100.00km/h)",
+                "观察系统显示",
+                "验证LSB换算正确性"
+            ],
+            "expected_result": "系统正确将原始值10000解析为100.00km/h",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-SP1接收 LSB 0.01km/h",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SIG004_MET_SPD输出周期验证",
+            "description": "验证MET_SPD输出信号的周期特性",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态，SP1信号稳定",
+                "监控MET_SPD输出信号",
+                "验证事件触发(250ms)和定期发送(500ms)周期"
+            ],
+            "expected_result": "MET_SPD按照250ms事件+500ms定期周期正确输出",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号MET_SPD",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SIG005_TOLER_A输出验证",
+            "description": "验证TOLER_A公差参数信号输出",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态",
+                "配置中国仕向(TOLER_A=1.048)",
+                "监控TOLER_A输出信号",
+                "验证数值和周期"
+            ],
+            "expected_result": "TOLER_A正确输出，周期为事件+10s定期，范围0.940~1.064",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号TOLER_A",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SIG006_TOLER_B输出验证",
+            "description": "验证TOLER_B公差参数信号输出",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态",
+                "配置中国仕向(TOLER_B=2.0)",
+                "监控TOLER_B输出信号",
+                "验证数值和周期"
+            ],
+            "expected_result": "TOLER_B正确输出，周期为事件+10s定期，范围-6.2~+6.2",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号TOLER_B",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SIG007_SP1信号中断后恢复稳定性验证",
+            "description": "验证SP1信号从中断恢复后的显示稳定性",
+            "type": "signal",
+            "steps": [
+                "设置IG-ON状态",
+                "SP1信号正常→中断3.6s→恢复发送",
+                "观察恢复后的显示稳定性",
+                "验证无抖动或异常跳变"
+            ],
+            "expected_result": "信号恢复后显示平滑过渡，无异常抖动",
+            "priority": "medium",
+            "source_type": "I",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-SP1通信途绝恢复",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-20通信异常状态",
+            "tbd_items": ["恢复后过渡动画时间未明确规定"]
+        },
+        {
+            "name": "TC-ST001_正常启动状态迁移验证",
+            "description": "验证正常启动时的状态迁移: S-00→S-01→S-10",
+            "type": "state_transition",
+            "steps": [
+                "+B OFF状态(S-00休眠)",
+                "接入+B电源",
+                "观察S-01初始化状态(零位检出)",
+                "设置IG-ON",
+                "观察S-10正常显示状态"
+            ],
+            "expected_result": "状态按S-00→S-01→S-10正确迁移，初始化完成后正常显示",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-040, 2.状态迁移条件表",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "+B OFF状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST002_正常关闭状态迁移验证",
+            "description": "验证正常关闭时的状态迁移: S-10→S-90",
+            "type": "state_transition",
+            "steps": [
+                "设置IG-ON状态，系统处于S-10正常显示",
+                "设置IG-OFF",
+                "观察S-90 IG-OFF关闭状态",
+                "验证指针归零"
+            ],
+            "expected_result": "IG-OFF后，车速置0，指针归零，进入S-90状态",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-041, 2.状态迁移条件表",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST003_快速重启状态迁移验证",
+            "description": "验证快速IG-OFF→IG-ON时的重新初始化",
+            "type": "state_transition",
+            "steps": [
+                "设置IG-ON状态",
+                "设置IG-OFF",
+                "快速设置IG-ON",
+                "观察系统重新初始化过程"
+            ],
+            "expected_result": "系统正确重新初始化，恢复正常显示",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-042",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": ["快速重启的时间间隔定义未明确"]
+        },
+        {
+            "name": "TC-ST004_途绝中关闭状态迁移验证",
+            "description": "验证SP1途绝状态下IG-OFF的正常关闭",
+            "type": "state_transition",
+            "steps": [
+                "系统处于S-20通信异常状态(SP1途绝)",
+                "设置IG-OFF",
+                "观察系统关闭过程"
+            ],
+            "expected_result": "正常关闭，车速置0，进入S-90状态",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-043, 2.状态迁移条件表",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-20通信异常状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST005_EEPROM异常中关闭状态迁移验证",
+            "description": "验证EEPROM异常状态下IG-OFF的正常关闭",
+            "type": "state_transition",
+            "steps": [
+                "系统处于S-30 EEPROM异常状态",
+                "设置IG-OFF",
+                "观察系统关闭过程"
+            ],
+            "expected_result": "正常关闭，车速置0，进入S-90状态",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-044, 2.状态迁移条件表",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-30 EEPROM异常状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST006_S-01初始化到S-02待机验证",
+            "description": "验证初始化完成且IG=OFF时进入待机状态",
+            "type": "state_transition",
+            "steps": [
+                "+B OFF状态",
+                "接入+B电源，进入S-01初始化",
+                "等待零位检出完成",
+                "保持IG=OFF",
+                "观察系统进入S-02待机状态"
+            ],
+            "expected_result": "初始化完成后，IG=OFF时进入S-02待机，保持零位",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "2.状态迁移条件表",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "+B ON状态，IG=OFF",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST007_S-02待机到S-10正常显示验证",
+            "description": "验证从待机状态切换到正常显示状态",
+            "type": "state_transition",
+            "steps": [
+                "系统处于S-02 IG-OFF待机状态",
+                "设置IG-ON",
+                "观察系统状态迁移"
+            ],
+            "expected_result": "IG-ON后开始接收SP1，进入S-10正常显示状态",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "2.状态迁移条件表",
+            "hmi_module": "Opening/Ending",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-02待机状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST008_S-10到S-20途绝状态迁移验证",
+            "description": "验证正常显示状态下触发途绝后的状态迁移",
+            "type": "state_transition",
+            "steps": [
+                "系统处于S-10正常显示状态",
+                "停止SP1信号",
+                "等待连续3.6s",
+                "观察状态迁移到S-20"
+            ],
+            "expected_result": "SP1途绝3.6s后，系统迁移到S-20通信异常状态，输入置0，指针归零",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "2.状态迁移条件表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST009_S-20到S-10恢复状态迁移验证",
+            "description": "验证通信异常状态下SP1恢复后的状态迁移",
+            "type": "state_transition",
+            "steps": [
+                "系统处于S-20通信异常状态",
+                "恢复发送SP1信号",
+                "观察状态迁移到S-10"
+            ],
+            "expected_result": "SP1恢复后，系统迁移回S-10正常显示状态，恢复正常控制",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "2.状态迁移条件表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-20通信异常状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-ST010_S-10到S-30 EEPROM异常迁移验证",
+            "description": "验证正常显示状态下触发EEPROM异常后的状态迁移",
+            "type": "state_transition",
+            "steps": [
+                "系统处于S-10正常显示状态",
+                "模拟EEPROM异常",
+                "观察状态迁移到S-30"
+            ],
+            "expected_result": "EEPROM异常后，系统迁移到S-30状态，指针冻结，数字=0",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "2.状态迁移条件表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "系统处于S-10正常显示状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM001_指针上升响应时间验证",
+            "description": "验证指针从0→100km/h的上升响应时间≤0.5s",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态，指针处于0km/h",
+                "发送SP1信号阶跃变化到100km/h",
+                "启动计时器",
+                "记录指针到达100km/h的时间"
+            ],
+            "expected_result": "指针上升响应时间T1≤0.5s",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-005, 1.显示元素清单E-001, 3.信号处理响应性",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，指针处于0km/h",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM002_指针下降响应时间验证",
+            "description": "验证指针从100→0km/h的下降响应时间≤0.7s",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态，指针处于100km/h",
+                "发送SP1信号阶跃变化到0km/h",
+                "启动计时器",
+                "记录指针到达0km/h的时间"
+            ],
+            "expected_result": "指针下降响应时间T2≤0.7s",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-006, 1.显示元素清单E-001, 3.信号处理响应性",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，指针处于100km/h",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM003_数字速度保持时间验证",
+            "description": "验证数字速度更新间隔的保持时间为0.28s",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态",
+                "发送连续变化的SP1信号",
+                "监控数字速度更新时间间隔",
+                "测量保持时间"
+            ],
+            "expected_result": "数字速度保持时间=0.28s(固定)",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-014, 3.信号处理-数字显示",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM004_数字速度切替速度验证",
+            "description": "验证数字速度突变时的切替速度≤0.1s",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态，数字速度显示稳定值",
+                "发送SP1信号使目标值突变(差值≥1)",
+                "启动计时器",
+                "记录数字速度完成切替的时间"
+            ],
+            "expected_result": "数字速度切替时间≤0.1s",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-015, 3.信号处理-切替MAX=0.1s",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM005_SP1信号接收周期验证",
+            "description": "验证SP1信号24ms接收周期",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态",
+                "监控SP1信号接收",
+                "测量连续接收的时间间隔"
+            ],
+            "expected_result": "SP1信号接收周期为24ms",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-SP1接收 24ms周期",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM006_MET_SPD事件发送周期验证",
+            "description": "验证MET_SPD事件触发发送周期250ms",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态",
+                "触发速度变化事件",
+                "监控MET_SPD输出",
+                "测量事件发送周期"
+            ],
+            "expected_result": "MET_SPD事件触发发送周期为250ms",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号MET_SPD",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM007_MET_SPD定期发送周期验证",
+            "description": "验证MET_SPD定期发送周期500ms",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态，速度稳定",
+                "监控MET_SPD输出",
+                "测量定期发送周期"
+            ],
+            "expected_result": "MET_SPD定期发送周期为500ms",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号MET_SPD",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM008_TOLER参数定期发送周期验证",
+            "description": "验证TOLER_A/TOLER_B定期发送周期10s",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态",
+                "监控TOLER_A和TOLER_B输出",
+                "测量定期发送周期"
+            ],
+            "expected_result": "TOLER_A/TOLER_B定期发送周期为10s",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "3.信号处理-输出信号TOLER_A/TOLER_B",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-TM009_途绝判定时间3.6s验证",
+            "description": "验证SP1途绝判定时间精确为连续3.6s",
+            "type": "timing",
+            "steps": [
+                "设置IG-ON状态",
+                "停止发送SP1信号",
+                "启动计时器",
+                "在3.5s时确认系统保持正常",
+                "在3.6s时确认系统触发途绝"
+            ],
+            "expected_result": "途绝判定在连续3.6s后触发",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "7.安全约束SAF-004, 2.状态迁移条件表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": ["3.6s判定时间的允许公差范围"]
+        },
+        {
+            "name": "TC-UI001_速度指针元素位置验证",
+            "description": "验证速度指针E-001位于右侧表盘中心旋转位置",
+            "type": "ui",
+            "steps": [
+                "设置IG-ON状态",
+                "观察速度指针位置",
+                "验证位于右侧区域(~30%)表盘中心"
+            ],
+            "expected_result": "速度指针位于右侧表盘中心，旋转显示",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构-显示元素清单E-001",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-UI002_速度刻度盘元素验证",
+            "description": "验证速度刻度盘E-002显示范围和标注",
+            "type": "ui",
+            "steps": [
+                "设置IG-ON状态",
+                "观察速度刻度盘显示",
+                "验证刻度范围0~240km/h",
+                "验证每20km/h标注一次"
+            ],
+            "expected_result": "刻度盘显示0~240km/h范围，每20km/h有标注(0,20,40...220,240)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构-显示元素清单E-002",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-UI003_数字速度值位置验证",
+            "description": "验证数字速度值E-003位于表盘下方居中位置",
+            "type": "ui",
+            "steps": [
+                "设置IG-ON状态",
+                "观察数字速度值显示位置",
+                "验证位于表盘下方居中"
+            ],
+            "expected_result": "数字速度值位于表盘下方居中位置",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构-显示元素清单E-003",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-UI004_速度单位位置验证",
+            "description": "验证速度单位E-004位于数字下方",
+            "type": "ui",
+            "steps": [
+                "设置IG-ON状态",
+                "观察速度单位显示位置",
+                "验证位于数字速度下方"
+            ],
+            "expected_result": "速度单位'km/h'位于数字速度值下方",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构-显示元素清单E-004",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-UI005_屏幕分辨率验证",
+            "description": "验证仪表屏幕分辨率为1920×720px",
+            "type": "ui",
+            "steps": [
+                "设置IG-ON状态",
+                "获取屏幕分辨率参数",
+                "验证分辨率为1920×720"
+            ],
+            "expected_result": "屏幕分辨率为12.3寸1920×720px",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构",
+            "hmi_module": "General",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-UI006_CONV版左侧转速表区域验证",
+            "description": "验证CONV版左侧区域显示转速表(6800~8000rpm)",
+            "type": "ui",
+            "steps": [
+                "设置CONV版仪表",
+                "设置IG-ON状态",
+                "观察左侧区域(~30%)显示"
+            ],
+            "expected_result": "左侧区域显示转速表，范围6800~8000rpm",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构-CONV与HV差异",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV"],
+            "preconditions": "CONV版仪表，IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-UI007_HV版左侧系统指示器区域验证",
+            "description": "验证HV版左侧区域显示HV系统指示器(无转速表)",
+            "type": "ui",
+            "steps": [
+                "设置HV版仪表",
+                "设置IG-ON状态",
+                "观察左侧区域(~30%)显示"
+            ],
+            "expected_result": "左侧区域显示HV SYSTEM INDICATOR，无转速表",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.仪表信息架构-CONV与HV差异",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["HV"],
+            "preconditions": "HV版仪表，IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS001_指针稳态振幅验证",
+            "description": "验证指针在稳态时振幅≤0.3°",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号=100km/h稳定值",
+                "等待系统稳定",
+                "测量指针振动幅度"
+            ],
+            "expected_result": "指针稳态振幅≤0.3°",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-007, 3.信号处理响应性",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS002_指针迟滞验证",
+            "description": "验证指针升降时迟滞≤3.0°",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态",
+                "发送SP1信号从0→100km/h(上升)",
+                "记录100km/h时的指针角度",
+                "发送SP1信号从100→0km/h(下降)",
+                "再次从0→100km/h",
+                "比较两次100km/h时的角度差"
+            ],
+            "expected_result": "指针升降迟滞≤3.0°",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-008, 3.信号处理响应性",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS003_零速阶梯2到1迁移验证",
+            "description": "验证零速阶梯从显示2到显示1的迁移条件",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示2",
+                "发送SP1信号使目标值=1km/h",
+                "观察数字速度显示变化"
+            ],
+            "expected_result": "目标值≤1时，数字速度从'2'变为'1'",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-024, 4.零速停止控制",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度显示2",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS004_零速阶梯1到0迁移验证",
+            "description": "验证零速阶梯从显示1到显示0的迁移条件",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示1",
+                "发送SP1信号使目标值=0或端数=0",
+                "观察数字速度显示变化"
+            ],
+            "expected_result": "目标=0或端数=0时，数字速度从'1'变为'0'",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-025, 4.零速停止控制",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度显示1",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS005_零速阶梯回弹验证_1到2",
+            "description": "验证零速阶梯从显示1回弹到显示2的条件",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示1",
+                "发送SP1信号使目标值>2(如3km/h)",
+                "观察数字速度显示变化"
+            ],
+            "expected_result": "目标值>2时，数字速度从'1'先回弹到'2'(非直接跳到更高值)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-026, 4.零速停止控制",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度显示1",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS006_零速阶梯回弹验证_0到1",
+            "description": "验证零速阶梯从显示0起步到显示1的条件",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示0",
+                "发送SP1信号使目标值=1km/h",
+                "观察数字速度显示变化"
+            ],
+            "expected_result": "目标值=1时，数字速度从'0'变为'1'(起步)",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "4.零速停止控制-迁移详表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度显示0",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS007_零速阶梯快速起步验证",
+            "description": "验证零速阶梯从显示0快速起步到通常处理",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态，数字速度当前显示0",
+                "发送SP1信号使目标值>2(如10km/h)",
+                "观察数字速度显示变化"
+            ],
+            "expected_result": "目标值>2时，数字速度直接进入通常处理模式",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "4.零速停止控制-迁移详表",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态，数字速度显示0",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-DS008_速度表不可被遮挡验证",
+            "description": "验证IG-ON后速度表持续显示，不可被弹窗/中断画面遮挡",
+            "type": "display_state",
+            "steps": [
+                "设置IG-ON状态",
+                "触发各种弹窗/中断画面",
+                "观察速度表显示状态"
+            ],
+            "expected_result": "速度表始终可见，不被任何弹窗或中断画面完全遮挡",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "7.安全约束SAF-001",
+            "hmi_module": "Normal Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": ["具体哪些弹窗/中断画面需要测试"]
+        },
+        {
+            "name": "TC-SET001_单位切换km/h到MPH验证",
+            "description": "验证从km/h切换到MPH的单位转换和副单位显示",
+            "type": "setting",
+            "steps": [
+                "设置欧州(LH)仕向",
+                "设置IG-ON状态，当前单位km/h，速度100km/h",
+                "按下单位切换开关",
+                "观察单位和数值变化"
+            ],
+            "expected_result": "主单位切换为MPH，显示62MPH，副单位显示100km/h",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-050",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "欧州(LH)仕向，IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SET002_单位切换MPH到km/h验证",
+            "description": "验证从MPH切换回km/h的单位转换和副单位消失",
+            "type": "setting",
+            "steps": [
+                "设置欧州(LH)仕向",
+                "设置IG-ON状态，当前单位MPH",
+                "按下单位切换开关",
+                "观察单位和副单位变化"
+            ],
+            "expected_result": "主单位切换回km/h，副单位消失",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-051",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "欧州(LH)仕向，IG-ON状态，当前单位MPH",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SET003_单位切换响应时间验证",
+            "description": "验证单位切换的响应时间≤0.1s",
+            "type": "setting",
+            "steps": [
+                "设置欧州(LH)仕向",
+                "设置IG-ON状态",
+                "按下单位切换开关",
+                "启动计时器",
+                "记录单位切换完成时间"
+            ],
+            "expected_result": "单位切换响应时间≤0.1s",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-052",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "欧州(LH)仕向，IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SET004_MPH公差验证",
+            "description": "验证MPH显示模式下的公差符合FMVSS标准",
+            "type": "setting",
+            "steps": [
+                "设置米国仕向",
+                "设置IG-ON状态，单位MPH",
+                "发送SP1信号对应多个速度点",
+                "测量MPH显示值",
+                "对比FMVSS公差(TOLER_A=1.020, TOLER_B=0.2)"
+            ],
+            "expected_result": "MPH显示值在FMVSS公差范围内",
+            "priority": "medium",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "8.测试验收T-053, 6.指示公差-米国",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "米国仕向，IG-ON状态",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SET005_副单位速度显示验证_欧州LH",
+            "description": "验证欧州LH仕向单位切换时副单位速度显示",
+            "type": "setting",
+            "steps": [
+                "设置欧州(LH)仕向",
+                "设置IG-ON状态",
+                "切换单位",
+                "观察E-005副单位速度显示位置"
+            ],
+            "expected_result": "副单位速度显示在数字速度旁，仅欧州LH单位切换时显示",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "1.显示元素清单E-005",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "欧州(LH)仕向",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SET006_各仕向TOLER_A参数验证",
+            "description": "验证各仕向的TOLER_A公差参数配置正确",
+            "type": "setting",
+            "steps": [
+                "分别设置中国/米国/加拿大/欧州仕向",
+                "监控TOLER_A输出信号",
+                "验证各仕向参数值"
+            ],
+            "expected_result": "中国1.048, 米国1.020, 加拿大1.022, 欧州1.034",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "6.指示公差-005D各仕向TOLER参数",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "各仕向设置",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-SET007_各仕向TOLER_B参数验证",
+            "description": "验证各仕向的TOLER_B公差参数配置正确",
+            "type": "setting",
+            "steps": [
+                "分别设置中国/米国/加拿大/欧州仕向",
+                "监控TOLER_B输出信号",
+                "验证各仕向参数值"
+            ],
+            "expected_result": "中国2.0, 米国0.2, 加拿大0.0, 欧州2.2",
+            "priority": "low",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "6.指示公差-005D各仕向TOLER参数",
+            "hmi_module": "Setting",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "各仕向设置",
+            "tbd_items": []
+        },
+        {
+            "name": "TC-INT001_速度表中断显示优先级验证",
+            "description": "验证速度表在中断显示场景下的优先级保护",
+            "type": "interrupt",
+            "steps": [
+                "设置IG-ON状态，速度100km/h",
+                "触发中断显示(如告警弹窗)",
+                "观察速度表显示状态"
+            ],
+            "expected_result": "速度表持续显示，不被中断画面完全遮挡(符合SAF-001)",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "7.安全约束SAF-001",
+            "hmi_module": "Interrupt Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": ["具体中断显示类型和优先级规则未详细说明"]
+        },
+        {
+            "name": "TC-INT002_多异常同时发生处理验证",
+            "description": "验证多重异常同时发生时的优先级处理",
+            "type": "interrupt",
+            "steps": [
+                "设置IG-ON状态",
+                "同时触发EEPROM异常(P1)和SP1途绝(P2)",
+                "观察系统处理优先级"
+            ],
+            "expected_result": "P1(EEPROM)优先于P2(SP1途绝)，按EEPROM异常处理",
+            "priority": "high",
+            "source_type": "S",
+            "source_doc": "005D速度表UE交互示意图",
+            "source_section": "5.异常场景-异常优先级",
+            "hmi_module": "Interrupt Display",
+            "applicable_tags": ["CONV", "HV"],
+            "preconditions": "IG-ON状态",
+            "tbd_items": []
+        }
+    ],
+    "summary": "本测试用例集共包含78个测试用例，覆盖005D速度表UE交互示意图的所有功能模块。测试类型分布: functional(15), boundary(14), exception(9), signal(7), state_transition(10), timing(9), ui(7), display_state(8), setting(7), interrupt(2)。[S]类直接引用用例占比约92%，满足≥70%的质量要求。测试覆盖了正常功能、边界条件、异常场景、信号处理、状态转换、时序响应、UI布局、显示状态、设置菜单和中断显示等各个方面。",
+    "suggestions": [
+        "建议补充更多的中断显示优先级测试用例，需要式样书提供完整的中断显示规则",
+        "建议对EEPROM异常的具体触发条件进行更详细的定义，以便进行精确测试",
+        "建议明确途绝判定时间3.6s的允许公差范围",
+        "建议补充快速重启的最小时间间隔定义",
+        "建议补充开机动画(Opening)和关机动画(Ending)的详细时序规格",
+        "建议对低速过滤阈值1.75km/h的温度补偿特性进行确认",
+        "建议补充数字速度0.28s保持时间的允许公差"
+    ],
+    "tbd_items": [
+        "TBD-001: 途绝判定时间3.6s的允许公差范围未明确",
+        "TBD-002: 快速重启的最小时间间隔定义未明确",
+        "TBD-003: 开机动画(Opening)的具体时序和效果未详细说明",
+        "TBD-004: 关机动画(Ending)的具体时序和效果未详细说明",
+        "TBD-005: 速度表不可被遮挡(SAF-001)的具体弹窗/中断类型列表未明确",
+        "TBD-006: SP1恢复后的过渡动画时间未明确规定",
+        "TBD-007: 数字速度0.28s保持时间的允许公差未明确",
+        "TBD-008: 数字速度切替时间≤0.1s的测量起止点定义未明确",
+        "TBD-009: 低温条件下是否有特殊处理(文档提到无低温可变，需确认)"
+    ],
+    "gap_items": [
+        "GAP-001: Opening/Ending动画的详细规格缺失，只有状态迁移但无动画细节",
+        "GAP-002: 中断显示(Interrupt Display)的完整优先级规则表缺失",
+        "GAP-003: 指针角度映射公式(0~240km/h到角度)的具体数值未提供",
+        "GAP-004: 线性补间(1.75~20km/h)的具体补间公式未提供",
+        "GAP-005: MA32滑动平均的具体实现细节(如权重)未提供",
+        "GAP-006: 单位切换开关的具体操作方式(长按/短按)未说明",
+        "GAP-007: 副单位速度E-005的具体显示位置和格式未详细说明",
+        "GAP-008: EEPROM异常的具体检测机制和错误码未提供",
+        "GAP-009: 各状态迁移的过渡动画效果未详细说明"
+    ]
+}
